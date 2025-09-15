@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste de Nivelamento de Inglês - A1/A2</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .question.active {
+            display: block;
+        }
+        
+        .question-number {
+            font-weight: bold;
+            color: #4e54c8;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .options {
+            margin-top: 20px;
+        }
+        
+        .option {
+            display: block;
+            padding: 15px;
+            margin-bottom: 10px;
+            background-color: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            border-color: #4e54c8;
+        }
+        
+        .option.selected {
+            background-color: #d1e7ff;
+            border-color: #4e54c8;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        button:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        #start-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+        }
+        
+        #submit-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            display: none;
+        }
+        
+        .results {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            display: none;
+        }
+        
+        .score {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #4e54c8;
+            margin: 20px 0;
+        }
+        
+        .level {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 8px;
+        }
+        
+        .level-a1 {
+            background-color: #ffe4cc;
+            color: #e67e00;
+        }
+        
+        .level-a2 {
+            background-color: #ccf2ff;
+            color: #0066cc;
+        }
+        
+        .level-b1 {
+            background-color: #d6f5d6;
+            color: #2e8b57;
+        }
+        
+        .explanation {
+            margin-top: 20px;
+            text-align: left;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+        
+        .progress-bar {
+            height: 10px;
+            background-color: #e9ecef;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        .feedback {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .feedback-item {
+            margin-bottom: 25px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .feedback-question {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .feedback-answer {
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 5px;
+        }
+        
+        .correct {
+            background-color: #d6f5d6;
+            border-left: 4px solid #2e8b57;
+        }
+        
+        .incorrect {
+            background-color: #ffcccc;
+            border-left: 4px solid #ff4d4d;
+        }
+        
+        .email-form {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            display: none;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question, .intro {
+                padding: 20px;
+            }
+            
+            button {
+                padding: 10px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Teste de Nivelamento de Inglês</h1>
+            <p>Descubra seu nível de conhecimento no idioma inglês</p>
+        </header>
+        
+        <div class="intro" id="intro">
+            <h2>Bem-vindo ao teste de nivelamento!</h2>
+            <p>Este teste contém 20 questões de múltipla escolha, focadas nos conteúdos dos níveis A1 e A2 (iniciante e básico).</p>
+            <p>Instruções:</p>
+            <ul>
+                <li>Escolha a alternativa que você considera correta para cada questão</li>
+                <li>Você pode navegar entre as questões usando os botões "Anterior" e "Próxima"</li>
+                <li>Após responder todas as questões, clique em "Finalizar Teste" para ver seu resultado</li>
+                <li>Não há tempo limite para realizar o teste</li>
+            </ul>
+            <button id="start-btn">Iniciar Teste</button>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress" id="progress"></div>
+        </div>
+        
+        <div id="questions-container">
+            <!-- As questões serão inseridas aqui via JavaScript -->
+        </div>
+        
+        <button id="submit-btn">Finalizar Teste</button>
+        
+        <div class="results" id="results">
+            <h2>Resultado do Teste</h2>
+            <p>Sua pontuação:</p>
+            <div class="score" id="score"></div>
+            <div class="level" id="level"></div>
+            <div class="explanation" id="explanation"></div>
+            <button id="view-feedback">Ver Feedback das Questões</button>
+            <button id="restart-btn">Fazer Teste Novamente</button>
+        </div>
+        
+        <div class="feedback" id="feedback">
+            <h2>Feedback das Questões</h2>
+            <div id="feedback-content"></div>
+            <button id="back-to-results">Voltar para Resultados</button>
+            <button id="send-email">Enviar Resultados por Email</button>
+        </div>
+        
+        <div class="email-form" id="email-form">
+            <h2>Enviar Resultados</h2>
+            <form id="email-data">
+                <div class="form-group">
+                    <label for="student-name">Nome do Aluno:</label>
+                    <input type="text" id="student-name" name="student-name" required>
+                </div>
+                <div class="form-group">
+                    <label for="student-email">Email do Aluno:</label>
+                    <input type="email" id="student-email" name="student-email" required>
+                </div>
+                <div class="form-group">
+                    <label for="teacher-email">Email do Professor:</label>
+                    <input type="email" id="teacher-email" name="teacher-email" required>
+                </div>
+                <button type="submit">Enviar Resultados</button>
+            </form>
+            <button id="back-to-feedback">Voltar para o Feedback</button>
+        </div>
+        
+        <footer>
+            <p>Teste desenvolvido para nivelamento de inglês - Níveis A1 e A2</p>
+            <p>© 2023 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Questões do teste (20 questões)
+            const questions = [
+                {
+                    question: "Complete a saudação: 'Good ________. How are you?'",
+                    options: ["night", "afternoon", "goodbye", "thanks"],
+                    answer: 1,
+                    explanation: "A forma correta é 'Good afternoon' (Boa tarde). 'Good night' é usado para despedidas noturnas, 'goodbye' é uma despedida geral, e 'thanks' significa obrigado."
+                },
+                {
+                    question: "Qual é a forma plural de 'book'?",
+                    options: ["bookes", "books", "bookies", "book"],
+                    answer: 1,
+                    explanation: "A maioria dos substantivos em inglês forma o plural apenas adicionando 's'. Portanto, o plural de 'book' é 'books'."
+                },
+                {
+                    question: "Qual é a cor do céu em um dia ensolarado?",
+                    options: ["Red", "Blue", "Green", "Yellow"],
+                    answer: 1,
+                    explanation: "O céu em um dia ensolarado é azul (blue). As outras cores não correspondem à cor do céu em condições normais."
+                },
+                {
+                    question: "Escolha a pergunta correta:",
+                    options: [
+                        "You are from where?",
+                        "Where are you from?",
+                        "From where you are?",
+                        "Where you are from?"
+                    ],
+                    answer: 1,
+                    explanation: "A estrutura correta para perguntas com o verbo 'to be' é: Palavra interrogativa + verbo + sujeito. Portanto, 'Where are you from?' é a forma correta."
+                },
+                {
+                    question: "'She ___ a doctor.' Escolha o verbo correto.",
+                    options: ["am", "is", "are", "be"],
+                    answer: 1,
+                    explanation: "Para a terceira pessoa do singular (he, she, it), usamos 'is'. A forma correta é 'She is a doctor'."
+                },
+                {
+                    question: "'I have ___ apple and ___ banana.' Escolha os artigos corretos.",
+                    options: ["a / a", "an / a", "a / an", "an / an"],
+                    answer: 1,
+                    explanation: "Usamos 'an' antes de palavras que começam com som de vogal (apple) e 'a' antes de palavras que começam com som de consoante (banana)."
+                },
+                {
+                    question: "Qual é o oposto de 'hot'?",
+                    options: ["Cold", "Small", "New", "Fast"],
+                    answer: 0,
+                    explanation: "O oposto de 'hot' (quente) é 'cold' (frio). 'Small' significa pequeno, 'new' significa novo, e 'fast' significa rápido."
+                },
+                {
+                    question: "'The cat is ___ the table.' (Indicando posição em cima)",
+                    options: ["in", "under", "on", "at"],
+                    answer: 2,
+                    explanation: "Para indicar que algo está em cima de uma superfície, usamos a preposição 'on'. A forma correta é 'The cat is on the table'."
+                },
+                {
+                    question: "'What ___ you do yesterday?'",
+                    options: ["do", "does", "did", "are"],
+                    answer: 2,
+                    explanation: "Para falar sobre o passado, usamos o auxiliar 'did' com o verbo principal na forma base. A forma correta é 'What did you do yesterday?'"
+                },
+                {
+                    question: "Escolha a frase negativa correta no passado:",
+                    options: [
+                        "I didn't went to school.",
+                        "I didn't go to school.",
+                        "I not go to school.",
+                        "I don't went to school."
+                    ],
+                    answer: 1,
+                    explanation: "Na negativa com 'didn't', o verbo principal permanece na forma base. A forma correta é 'I didn't go to school'."
+                },
+                {
+                    question: "'This is not my book. It's ___.' (Indicando posse)",
+                    options: ["her", "she", "hers", "his"],
+                    answer: 2,
+                    explanation: "Para indicar posse sem mencionar o objeto possuído, usamos pronomes possessivos. 'Hers' significa 'dela' e completa a frase corretamente: 'It's hers'."
+                },
+                {
+                    question: "'I ___ watch TV in the evening. I prefer to read.' (Indicando baixa frequência)",
+                    options: ["always", "never", "often", "usually"],
+                    answer: 1,
+                    explanation: "'Never' (nunca) indica a frequência mais baixa possível, que é apropriada para a frase, já que a pessoa prefere ler em vez de assistir TV."
+                },
+                {
+                    question: "'Rio de Janeiro is ___ São Paulo.' (Comparando beleza)",
+                    options: [
+                        "beautifuler than",
+                        "more beautiful than",
+                        "the most beautiful",
+                        "beautiful than"
+                    ],
+                    answer: 1,
+                    explanation: "Adjetivos com mais de duas sílabas formam o comparativo com 'more'. A forma correta é 'more beautiful than'."
+                },
+                {
+                    question: "'You ___ look both ways before crossing the street.' (Indicando obrigação)",
+                    options: ["can", "must", "like", "would"],
+                    answer: 1,
+                    explanation: "'Must' indica obrigação ou necessidade forte. A frase significa 'Você deve olhar para ambos os lados antes de atravessar a rua'."
+                },
+                {
+                    question: "'What are you ___?' 'I'm making a sandwich.'",
+                    options: ["do", "did", "doing", "does"],
+                    answer: 2,
+                    explanation: "Para formar o presente contínuo, usamos o verbo 'to be' + verbo principal com -ing. A forma correta é 'What are you doing?'"
+                },
+                {
+                    question: "'Is there ___ milk in the fridge?'",
+                    options: ["some", "any", "much", "a"],
+                    answer: 1,
+                    explanation: "Em perguntas, normalmente usamos 'any' em vez de 'some'. A forma correta é 'Is there any milk in the fridge?'"
+                },
+                {
+                    question: "'I ___ playing soccer. It's my favorite sport.' (Expressando preferência)",
+                    options: ["hate", "dislike", "love", "never"],
+                    answer: 2,
+                    explanation: "'Love' (adorar) expressa forte preferência ou gosto, que é apropriado para algo que é seu esporte favorito."
+                },
+                {
+                    question: "'What time do you usually ___ breakfast?'",
+                    options: ["make", "do", "have", "go"],
+                    answer: 2,
+                    explanation: "Em inglês, usamos o verbo 'have' para refeições. A forma correta é 'What time do you usually have breakfast?'"
+                },
+                {
+                    question: "Se hoje é Thursday, amanhã será:",
+                    options: ["Wednesday", "Friday", "Saturday", "Sunday"],
+                    answer: 1,
+                    explanation: "Thursday significa quinta-feira. O dia seguinte à quinta-feira é sexta-feira, que em inglês é Friday."
+                },
+                {
+                    question: "'If it rains tomorrow, we ___ to the beach.'",
+                    options: [
+                        "don't go",
+                        "didn't go",
+                        "won't go",
+                        "wouldn't go"
+                    ],
+                    answer: 2,
+                    explanation: "Para expressar uma condição real no futuro, usamos o presente simples na condição (if it rains) e o futuro com 'will' no resultado (we won't go)."
+                }
+            ];
+
+            const questionsContainer = document.getElementById('questions-container');
+            const startBtn = document.getElementById('start-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const intro = document.getElementById('intro');
+            const results = document.getElementById('results');
+            const scoreElement = document.getElementById('score');
+            const levelElement = document.getElementById('level');
+            const explanationElement = document.getElementById('explanation');
+            const restartBtn = document.getElementById('restart-btn');
+            const progressBar = document.getElementById('progress');
+            const feedback = document.getElementById('feedback');
+            const feedbackContent = document.getElementById('feedback-content');
+            const viewFeedbackBtn = document.getElementById('view-feedback');
+            const backToResultsBtn = document.getElementById('back-to-results');
+            const sendEmailBtn = document.getElementById('send-email');
+            const emailForm = document.getElementById('email-form');
+            const emailDataForm = document.getElementById('email-data');
+            const backToFeedbackBtn = document.getElementById('back-to-feedback');
+            
+            let currentQuestion = 0;
+            let userAnswers = Array(questions.length).fill(null);
+            
+            // Inicializar o teste
+            function initTest() {
+                questions.forEach((question, index) => {
+                    const questionElement = document.createElement('div');
+                    questionElement.className = 'question';
+                    questionElement.innerHTML = `
+                        <div class="question-number">Questão ${index + 1} de ${questions.length}</div>
+                        <p>${question.question}</p>
+                        <div class="options">
+                            ${question.options.map((option, i) => `
+                                <label class="option">
+                                    <input type="radio" name="question-${index}" value="${i}">
+                                    ${option}
+                                </label>
+                            `).join('')}
+                        </div>
+                        <div class="navigation">
+                            <button class="prev-btn" ${index === 0 ? 'disabled' : ''}>Anterior</button>
+                            ${index === questions.length - 1 ? 
+                                '<button class="next-btn" style="display:none">Próxima</button>' : 
+                                '<button class="next-btn">Próxima</button>'
+                            }
+                        </div>
+                    `;
+                    questionsContainer.appendChild(questionElement);
+                });
+                
+                // Adicionar event listeners para os botões de navegação
+                document.querySelectorAll('.prev-btn').forEach((btn, index) => {
+                    btn.addEventListener('click', () => showQuestion(currentQuestion - 1));
+                });
+                
+                document.querySelectorAll('.next-btn').forEach((btn, index) => {
+                    btn.addEventListener('click', () => showQuestion(currentQuestion + 1));
+                });
+                
+                // Adicionar event listeners para as opções de resposta
+                document.querySelectorAll('.option input').forEach(input => {
+                    input.addEventListener('change', (e) => {
+                        const questionIndex = parseInt(e.target.name.split('-')[1]);
+                        userAnswers[questionIndex] = parseInt(e.target.value);
+                        updateProgress();
+                        
+                        // Se for a última pergunta, mostrar o botão de submit
+                        if (questionIndex === questions.length - 1) {
+                            submitBtn.style.display = 'block';
+                        }
+                    });
+                });
+            }
+            
+            // Mostrar uma questão específica
+            function showQuestion(index) {
+                if (index < 0 || index >= questions.length) return;
+                
+                document.querySelectorAll('.question').forEach(q => q.classList.remove('active'));
+                document.querySelectorAll('.question')[index].classList.add('active');
+                currentQuestion = index;
+                
+                // Atualizar estado dos botões de navegação
+                document.querySelectorAll('.prev-btn').forEach((btn, i) => {
+                    btn.disabled = i === 0;
+                });
+                
+                // Esconder o botão de submit a não ser que seja a última pergunta
+                if (index === questions.length - 1 && userAnswers[index] !== null) {
+                    submitBtn.style.display = 'block';
+                } else {
+                    submitBtn.style.display = 'none';
+                }
+                
+                // Restaurar seleção anterior se existir
+                if (userAnswers[index] !== null) {
+                    const selectedInput = document.querySelector(`input[name="question-${index}"][value="${userAnswers[index]}"]`);
+                    if (selectedInput) {
+                        selectedInput.checked = true;
+                    }
+                }
+            }
+            
+            // Atualizar barra de progresso
+            function updateProgress() {
+                const answeredCount = userAnswers.filter(answer => answer !== null).length;
+                const progressPercentage = (answeredCount / questions.length) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+            }
+            
+            // Calcular a pontuação
+            function calculateScore() {
+                let score = 0;
+                userAnswers.forEach((answer, index) => {
+                    if (answer === questions[index].answer) {
+                        score++;
+                    }
+                });
+                return score;
+            }
+            
+            // Determinar o nível com base na pontuação
+            function determineLevel(score) {
+                if (score <= 7) {
+                    return {
+                        level: "A1",
+                        description: "Iniciante",
+                        explanation: "Você está no nível A1 (Iniciante). Continue praticando os fundamentos básicos do inglês, como vocabulário essencial, verbos 'to be' e 'to have', e estruturas de frases simples."
+                    };
+                } else if (score <= 15) {
+                    return {
+                        level: "A2",
+                        description: "Básico",
+                        explanation: "Você está no nível A2 (Básico). Seu conhecimento é bom, mas precisa praticar mais verbos no passado, comparativos, e expandir seu vocabulário para situações cotidianas."
+                    };
+                } else {
+                    return {
+                        level: "B1",
+                        description: "Pré-Intermediário",
+                        explanation: "Você está no nível B1 (Pré-Intermediário). Isso é ótimo! Você já tem uma base sólida e pode começar a praticar conversação e estruturas gramaticais mais complexas."
+                    };
+                }
+            }
+            
+            // Gerar feedback das questões
+            function generateFeedback() {
+                let feedbackHTML = '';
+                
+                questions.forEach((question, index) => {
+                    const userAnswer = userAnswers[index];
+                    const isCorrect = userAnswer === question.answer;
+                    
+                    feedbackHTML += `
+                        <div class="feedback-item">
+                            <div class="feedback-question">${index + 1}. ${question.question}</div>
+                            <div class="feedback-answer ${isCorrect ? 'correct' : 'incorrect'}">
+                                <strong>Sua resposta:</strong> ${userAnswer !== null ? question.options[userAnswer] : 'Não respondida'}<br>
+                                <strong>Resposta correta:</strong> ${question.options[question.answer]}<br>
+                                <strong>Explicação:</strong> ${question.explanation}
+                            </div>
+                        </div>
+                    `;
+                });
+                
+                feedbackContent.innerHTML = feedbackHTML;
+            }
+            
+            // Mostrar resultados
+            function showResults() {
+                const score = calculateScore();
+                const levelInfo = determineLevel(score);
+                
+                scoreElement.textContent = `${score} / ${questions.length}`;
+                levelElement.textContent = `Nível ${levelInfo.level} - ${levelInfo.description}`;
+                levelElement.className = `level level-${levelInfo.level.toLowerCase()}`;
+                
+                explanationElement.innerHTML = `
+                    <p>${levelInfo.explanation}</p>
+                    <p>Conteúdos recomendados para seu nível:</p>
+                    <ul>
+                        ${levelInfo.level === "A1" ? `
+                            <li>Alfabeto e números</li>
+                            <li>Saudações e apresentações</li>
+                            <li>Verbos "to be" e "to have"</li>
+                            <li>Pronomes pessoais e possessivos</li>
+                            <li>Vocabulário básico (cores, família, comida)</li>
+                        ` : levelInfo.level === "A2" ? `
+                            <li>Verbos no passado simples</li>
+                            <li>Advérbios de frequência</li>
+                            <li>Comparativos e superlativos</li>
+                            <li>Verbos modais (can, could, must)</li>
+                            <li>Preposições de tempo e lugar</li>
+                        ` : `
+                            <li>Verbos no passado contínuo</li>
+                            <li>Condicionais (if clauses)</li>
+                            <li>Discurso indireto</li>
+                            <li>Phrasal verbs comuns</li>
+                            <li>Expansão de vocabulário</li>
+                        `}
+                    </ul>
+                `;
+                
+                results.style.display = 'block';
+                questionsContainer.style.display = 'none';
+                submitBtn.style.display = 'none';
+                progressBar.style.display = 'none';
+                
+                // Gerar o feedback para mostrar depois
+                generateFeedback();
+            }
+            
+            // Mostrar feedback
+            function showFeedback() {
+                results.style.display = 'none';
+                feedback.style.display = 'block';
+            }
+            
+            // Mostrar formulário de email
+            function showEmailForm() {
+                feedback.style.display = 'none';
+                emailForm.style.display = 'block';
+            }
+            
+            // Enviar resultados por email (simulado)
+            function sendEmail(event) {
+                event.preventDefault();
+                
+                const studentName = document.getElementById('student-name').value;
+                const studentEmail = document.getElementById('student-email').value;
+                const teacherEmail = document.getElementById('teacher-email').value;
+                
+                const score = calculateScore();
+                const levelInfo = determineLevel(score);
+                
+                // Simular envio de email
+                alert(`Obrigado, ${studentName}! Seus resultados foram enviados para ${teacherEmail}. \n\nEm um sistema real, isso enviaria um email com os resultados.`);
+                
+                // Voltar para os resultados
+                emailForm.style.display = 'none';
+                results.style.display = 'block';
+            }
+            
+            // Reiniciar o teste
+            function restartTest() {
+                userAnswers = Array(questions.length).fill(null);
+                currentQuestion = 0;
+                
+                // Resetar seleções
+                document.querySelectorAll('.option input').forEach(input => {
+                    input.checked = false;
+                });
+                
+                // Reiniciar UI
+                results.style.display = 'none';
+                feedback.style.display = 'none';
+                emailForm.style.display = 'none';
+                questionsContainer.style.display = 'block';
+                intro.style.display = 'block';
+                progressBar.style.display = 'block';
+                progressBar.style.width = '0%';
+                
+                // Limpar formulário de email
+                document.getElementById('email-data').reset();
+                
+                showQuestion(0);
+            }
+            
+            // Event listeners
+            startBtn.addEventListener('click', () => {
+                intro.style.display = 'none';
+                initTest();
+                showQuestion(0);
+            });
+            
+            submitBtn.addEventListener('click', showResults);
+            
+            viewFeedbackBtn.addEventListener('click', showFeedback);
+            
+            backToResultsBtn.addEventListener('click', () => {
+                feedback.style.display = 'none';
+                results.style.display = 'block';
+            });
+            
+            sendEmailBtn.addEventListener('click', showEmailForm);
+            
+            backToFeedbackBtn.addEventListener('click', () => {
+                emailForm.style.display = 'none';
+                feedback.style.display = 'block';
+            });
+            
+            emailDataForm.addEventListener('submit', sendEmail);
+            
+            restartBtn.addEventListener('click', restartTest);
+        });
+    </script>
+</body>
+</html>
